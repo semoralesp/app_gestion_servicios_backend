@@ -1,0 +1,16 @@
+services:
+  postgres-login:
+    image: postgres:18-alpine
+    container_name: postgres_electromechanic_login
+    restart: always
+    environment:
+      POSTGRES_DB: login_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5435:5432"
+    volumes:
+      - login_data:/var/lib/postgresql
+
+volumes:
+  login_data:
