@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.electromechanic.service_login.dto.AuthRequest;
 import com.electromechanic.service_login.service.AuthService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/auth")
@@ -16,7 +17,7 @@ public class AuthController {
     private AuthService authService;
 
     @PostMapping("/login")
-    public Map<String, Object> login(@RequestBody AuthRequest request) {
+    public Map<String, Object> login(@Valid @RequestBody AuthRequest request) {
         return authService.login(request);
     }
 }
