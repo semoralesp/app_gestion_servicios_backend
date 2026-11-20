@@ -16,9 +16,9 @@ public class Horario {
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
-    private String emailEmpleado;
+    private Long idEmpleado;
     private LocalDateTime fechaHoraEntrada;
-
+    
     public Horario() {
     }
 

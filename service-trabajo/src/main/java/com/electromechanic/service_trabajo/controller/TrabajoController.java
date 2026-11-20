@@ -1,0 +1,29 @@
+package com.electromechanic.service_trabajo.controller;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import com.electromechanic.service_trabajo.model.Trabajo;
+import com.electromechanic.service_trabajo.service.TrabajoService;
+
+@RestController
+@RequestMapping("/trabajos")
+public class TrabajoController {
+     @Autowired
+    private TrabajoService trabajoService;
+
+    @PostMapping
+    public Trabajo registrarTrabajo(@RequestBody Trabajo trabajo) {
+        return trabajoService.registrarTrabajo(trabajo);
+    }
+
+    @GetMapping
+    public List<Trabajo> obtenerTrabajos(@RequestParam Long idEmpleado) {
+        return trabajoService.obtenerTrabajos(idEmpleado);
+    }
+
+}
