@@ -1,0 +1,64 @@
+{
+    "configurations": [  
+        {
+            "type": "java",
+            "name": "Spring Boot-ServiceAlmuerzoApplication<service-almuerzo>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.electromechanic.service_almuerzo.ServiceAlmuerzoApplication",
+            "projectName": "service-almuerzo",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-ServiceHorarioApplication<service-horario>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.electromechanic.service_horario.ServiceHorarioApplication",
+            "projectName": "service-horario",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-ServiceLoginApplication<service-login>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.electromechanic.service_login.ServiceLoginApplication",
+            "projectName": "service-login",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-ServicePerfilApplication<service-perfil>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.electromechanic.service_perfil.ServicePerfilApplication",
+            "projectName": "service-perfil",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-ServiceTrabajoApplication<service-trabajo>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.electromechanic.service_trabajo.ServiceTrabajoApplication",
+            "projectName": "service-trabajo",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-ServiceUsuarioApplication<service-usuario>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.electromechanic.service_usuario.ServiceUsuarioApplication",
+            "projectName": "service-usuario",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
