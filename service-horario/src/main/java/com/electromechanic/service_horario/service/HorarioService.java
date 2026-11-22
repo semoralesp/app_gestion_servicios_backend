@@ -20,6 +20,12 @@ public class HorarioService {
         horario.setFechaHoraEntrada(LocalDateTime.now());
         return horarioRepository.save(horario);
     }
+    public Horario registrarSalida(Long idEmpleado) {
+        Horario horario = new Horario();
+        horario.setIdEmpleado(idEmpleado);
+        horario.setFechaHoraSalida(LocalDateTime.now());
+        return horarioRepository.save(horario);
+    }
     public List<Horario> obtenerHorarios(Long idEmpleado) {
         return horarioRepository.findByIdEmpleado(idEmpleado);
     }
