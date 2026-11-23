@@ -19,6 +19,10 @@ public class HorarioController {
     public Horario registrarEntrada(@RequestParam Long  idEmpleado) {
         return horarioService.registrarEntrada(idEmpleado);
     }
+    @PostMapping("/salida")
+    public Horario registrarSalida(@RequestParam Long  idEmpleado) {
+        return horarioService.registrarSalida(idEmpleado);
+    }
 
     @GetMapping
     public List<Horario> obtenerHorarios(@RequestParam Long  idEmpleado) {
