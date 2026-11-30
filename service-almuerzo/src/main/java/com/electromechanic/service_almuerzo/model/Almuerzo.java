@@ -1,6 +1,7 @@
 package com.electromechanic.service_almuerzo.model;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -21,6 +22,7 @@ public class Almuerzo {
     private String nombreLocal;
     private String descripcion;
     private BigDecimal costo;
+    private LocalDate fecha;
 
     public Almuerzo() {
     }
