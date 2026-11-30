@@ -20,9 +20,9 @@ public class HorarioController {
         return horarioService.registrarEntrada(idEmpleado);
     }
     @PostMapping("/salida")
-    public Horario registrarSalida(@RequestParam Long  idEmpleado) {
+    public Horario registrarSalida(@RequestParam Long idEmpleado) {
         return horarioService.registrarSalida(idEmpleado);
-    }
+    }  
 
     @GetMapping
     public List<Horario> obtenerHorarios(@RequestParam Long  idEmpleado) {

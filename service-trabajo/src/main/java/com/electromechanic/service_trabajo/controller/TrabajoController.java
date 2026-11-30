@@ -1,7 +1,10 @@
 package com.electromechanic.service_trabajo.controller;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,5 +28,9 @@ public class TrabajoController {
     public List<Trabajo> obtenerTrabajos(@RequestParam Long idEmpleado) {
         return trabajoService.obtenerTrabajos(idEmpleado);
     }
-
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminarTrabajo(@PathVariable Long id) {
+        trabajoService.eliminarTrabajo(id);
+        return ResponseEntity.noContent().build();
+    }
 }
