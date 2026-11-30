@@ -1,4 +1,5 @@
 package com.electromechanic.service_almuerzo.service;
+import java.time.LocalDate;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -10,7 +11,8 @@ public class AlmuerzoService {
     @Autowired
     private AlmuerzoRepository almuerzoRepository;
     public Almuerzo registrarAlmuerzo(Almuerzo almuerzo) {
-        return almuerzoRepository.save(almuerzo);
+    almuerzo.setFecha(LocalDate.now());
+    return almuerzoRepository.save(almuerzo);
     }
     public List<Almuerzo> obtenerAlmuerzos(Long idEmpleado) {
         return almuerzoRepository.findByIdEmpleado(idEmpleado);

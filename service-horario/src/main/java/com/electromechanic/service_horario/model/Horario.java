@@ -18,7 +18,7 @@ public class Horario {
     private Long id;
     private Long idEmpleado;
     private LocalDateTime fechaHoraEntrada;
-    
+    private LocalDateTime fechaHoraSalida;
     public Horario() {
     }
 
