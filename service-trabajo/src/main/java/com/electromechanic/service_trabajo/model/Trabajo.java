@@ -1,4 +1,6 @@
 package com.electromechanic.service_trabajo.model;
+import java.time.LocalDate;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -17,6 +19,8 @@ public class Trabajo {
     private String nombreTrabajo;
     private String descripcion;
     private String foto;
+    private String estado;
+    private LocalDate fecha;
 
     public Trabajo() {
     }

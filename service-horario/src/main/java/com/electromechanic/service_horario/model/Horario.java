@@ -19,7 +19,14 @@ public class Horario {
     private Long idEmpleado;
     private LocalDateTime fechaHoraEntrada;
     private LocalDateTime fechaHoraSalida;
-    
+    private Double latitudEntrada;
+    private Double longitudEntrada;
+    private String direccionEntrada;
+    private Double precisionEntrada;
+    private Double latitudSalida;
+    private Double longitudSalida;
+    private String direccionSalida;
+    private Double precisionSalida;
     public Horario() {
     }
 
