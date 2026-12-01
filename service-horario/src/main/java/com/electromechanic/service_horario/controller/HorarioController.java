@@ -16,16 +16,29 @@ public class HorarioController {
     private HorarioService horarioService;
 
     @PostMapping("/entrada")
-    public Horario registrarEntrada(@RequestParam Long  idEmpleado) {
-        return horarioService.registrarEntrada(idEmpleado);
+    public Horario registrarEntrada(
+    @RequestParam Long idEmpleado,
+    @RequestParam(required = false) Double latitud,
+    @RequestParam(required = false) Double longitud,
+    @RequestParam(required = false) String direccion,
+     @RequestParam(required = false) Double precision) {
+        return horarioService.registrarEntrada(idEmpleado, latitud, longitud, direccion, precision);
     }
+
     @PostMapping("/salida")
-    public Horario registrarSalida(@RequestParam Long idEmpleado) {
-        return horarioService.registrarSalida(idEmpleado);
-    }  
+    public Horario registrarSalida(
+    @RequestParam Long idEmpleado,
+    @RequestParam(required = false) Double latitud,
+    @RequestParam(required = false) Double longitud,
+    @RequestParam(required = false) String direccion,
+    @RequestParam(required = false) Double precision) {
+        return horarioService.registrarSalida(idEmpleado, latitud, longitud, direccion, precision);
+    }
 
     @GetMapping
-    public List<Horario> obtenerHorarios(@RequestParam Long  idEmpleado) {
+    public List<Horario> obtenerHorarios(
+            @RequestParam Long idEmpleado) {
+
         return horarioService.obtenerHorarios(idEmpleado);
     }
 
