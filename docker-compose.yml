@@ -11,6 +11,46 @@ services:
       - "5435:5432"
     volumes:
       - login_data:/var/lib/postgresql
+  postgres-horario:
+    image: postgres:18-alpine
+    container_name: postgres_electromechanic_horario
+    restart: always
+    environment:
+      POSTGRES_DB: horario_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5436:5432"
+    volumes:
+      - horario_data:/var/lib/postgresql
+  postgres-almuerzo:
+    image: postgres:18-alpine
+    container_name: postgres_electromechanic_almuerzo
+    restart: always
+    environment:
+      POSTGRES_DB: almuerzo_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5437:5432"
+    volumes:
+      - almuerzo_data:/var/lib/postgresql
+
+  postgres-trabajo:
+    image: postgres:18-alpine
+    container_name: postgres_electromechanic_trabajo
+    restart: always
+    environment:
+      POSTGRES_DB: trabajo_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5438:5432"
+    volumes:
+      - trabajo_data:/var/lib/postgresql
 
 volumes:
   login_data:
+  horario_data:
+  almuerzo_data:
+  trabajo_data:
