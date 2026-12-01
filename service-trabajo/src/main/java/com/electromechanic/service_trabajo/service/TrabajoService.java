@@ -8,7 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
-
+import java.util.UUID;
+import com.electromechanic.service_trabajo.dto.FotoTrabajoDto;
 import com.electromechanic.service_trabajo.model.FotoTrabajo;
 import com.electromechanic.service_trabajo.model.Trabajo;
 import com.electromechanic.service_trabajo.repository.FotoRepository;
@@ -74,21 +75,38 @@ public class TrabajoService {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST, "La imagen debe ser PNG");
         }
-        FotoTrabajo foto = fotoRepository
-                .findByIdTrabajo(idTrabajo)
-                .orElse(new FotoTrabajo());
+        FotoTrabajo foto = new FotoTrabajo();
         foto.setIdTrabajo(idTrabajo);
-        foto.setNombre("trabajo_" + idTrabajo + ".png");
+        foto.setNombre("trabajo_" + idTrabajo + "_" + UUID.randomUUID() + ".png");
         foto.setTipo("image/png");
         foto.setImagen(imagen);
         fotoRepository.save(foto);
     }
 
     public FotoTrabajo obtenerFoto(Long idTrabajo) {
-        return fotoRepository.findByIdTrabajo(idTrabajo)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Fotografía no encontrada"));
+        return fotoRepository.findFirstByIdTrabajoOrderByIdAsc(idTrabajo)
+            .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Fotografía no encontrada"));
     }
+    public List<FotoTrabajoDto> obtenerFotos(Long idTrabajo) {
+        obtenerTrabajoPorId(idTrabajo);
+        return fotoRepository
+            .findAllByIdTrabajoOrderByIdAsc(idTrabajo)
+            .stream()
+            .map(foto -> new FotoTrabajoDto(
+                    foto.getId(),
+                    foto.getIdTrabajo(),
+                    foto.getNombre(),
+                    foto.getTipo()))
+            .toList();
+    }
+    public FotoTrabajo obtenerFotoPorId(Long idTrabajo, Long idFoto) {
+        return fotoRepository.findByIdAndIdTrabajo(idFoto, idTrabajo)
+            .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Fotografía no encontrada"));
+    }
+
+
 
     private boolean esPng(byte[] imagen) {
         byte[] firma = { (byte) 137, 80, 78, 71, 13, 10, 26, 10 };

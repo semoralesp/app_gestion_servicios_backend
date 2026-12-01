@@ -23,7 +23,10 @@ import com.electromechanic.service_trabajo.model.FotoTrabajo;
 import com.electromechanic.service_trabajo.model.Trabajo;
 import com.electromechanic.service_trabajo.service.TrabajoService;
 import jakarta.validation.Valid;
+
+import com.electromechanic.service_trabajo.dto.FotoTrabajoDto;
 import com.electromechanic.service_trabajo.dto.TrabajoRegistro;
+
 
 @RestController
 @RequestMapping("/trabajos")
@@ -93,6 +96,26 @@ public class TrabajoController {
                 .contentType(MediaType.parseMediaType(foto.getTipo()))
                 .body(foto.getImagen());
     }
+    @GetMapping("/{idTrabajo}/fotos")
+    public List<FotoTrabajoDto> obtenerFotos(
+           @PathVariable Long idTrabajo,
+           Authentication autenticacion) {
+    Trabajo trabajo = trabajoService.obtenerTrabajoPorId(idTrabajo);
+    validarAcceso(trabajo.getIdEmpleado(), autenticacion, true);
+    return trabajoService.obtenerFotos(idTrabajo);
+    }
+
+    @GetMapping("/{idTrabajo}/fotos/{idFoto}")
+        public ResponseEntity<byte[]> obtenerFotoPorId(
+        @PathVariable Long idTrabajo,
+        @PathVariable Long idFoto,
+        Authentication autenticacion) {
+        Trabajo trabajo = trabajoService.obtenerTrabajoPorId(idTrabajo);
+        validarAcceso(trabajo.getIdEmpleado(),autenticacion,true
+    );
+    FotoTrabajo foto = trabajoService.obtenerFotoPorId(idTrabajo, idFoto);
+    return ResponseEntity.ok().contentType(MediaType.parseMediaType(foto.getTipo())).body(foto.getImagen());
+     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminarTrabajo(
