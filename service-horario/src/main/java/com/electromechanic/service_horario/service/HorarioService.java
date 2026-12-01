@@ -16,8 +16,12 @@ public class HorarioService {
 
     @Autowired
     private HorarioRepository horarioRepository;
-
-    public Horario registrarEntrada(Long idEmpleado) {
+    public Horario registrarEntrada(
+            Long idEmpleado,
+            Double latitud,
+            Double longitud,
+            String direccion,
+            Double precision) {
 
         if (horarioRepository
                 .findFirstByIdEmpleadoAndFechaHoraSalidaIsNullOrderByFechaHoraEntradaDesc(idEmpleado).isPresent()) {
@@ -27,13 +31,26 @@ public class HorarioService {
         Horario horario = new Horario();
         horario.setIdEmpleado(idEmpleado);
         horario.setFechaHoraEntrada(LocalDateTime.now());
+        horario.setLatitudEntrada(latitud);
+        horario.setLongitudEntrada(longitud);
+        horario.setDireccionEntrada(direccion);
+        horario.setPrecisionEntrada(precision);
         return horarioRepository.save(horario);
     }
-
-    public Horario registrarSalida(Long idEmpleado) {
+    public Horario registrarSalida(
+            Long idEmpleado,
+            Double latitud,
+            Double longitud,
+            String direccion,
+            Double precision) {
         Horario horario = horarioRepository
                 .findFirstByIdEmpleadoAndFechaHoraSalidaIsNullOrderByFechaHoraEntradaDesc(idEmpleado)
-                .orElseThrow(() -> new ResponseStatusException( HttpStatus.CONFLICT,"No existe una entrada pendiente de salida." ));horario.setFechaHoraSalida(LocalDateTime.now());
+                .orElseThrow(() -> new ResponseStatusException( HttpStatus.CONFLICT,"No existe una entrada pendiente de salida."));
+        horario.setFechaHoraSalida(LocalDateTime.now());
+        horario.setLatitudSalida(latitud);
+        horario.setLongitudSalida(longitud);
+        horario.setDireccionSalida(direccion);
+        horario.setPrecisionSalida(precision);
         return horarioRepository.save(horario);
     }
     public List<Horario> obtenerHorarios(Long idEmpleado) {
