@@ -16,6 +16,12 @@ public class HorarioService {
 
     @Autowired
     private HorarioRepository horarioRepository;
+    public Horario registrarEntrada(
+            Long idEmpleado,
+            Double latitud,
+            Double longitud,
+            String direccion,
+            Double precision) {
 
     public Horario registrarEntrada(
             Long idEmpleado,
