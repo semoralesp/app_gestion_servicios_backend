@@ -1,0 +1,67 @@
+services:
+  service-usuario:
+    build:
+      context: ./service-usuario
+      dockerfile: Dockerfile
+    container_name: service_usuario
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      SERVER_PORT: "8081"
+      SPRING_DATASOURCE_URL: ${jdbc:postgresql://aws-0-us-west-2.pooler.supabase.com:5432/postgres?sslmode=require}
+      SPRING_DATASOURCE_USERNAME: ${postgres.kaqdkaltfxumhzujtgva}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:Z!b#b.a#N?8Y%vG}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+
+  service-horario:
+    build:
+      context: ./service-horario
+      dockerfile: Dockerfile
+    container_name: service_horario
+    restart: always
+    ports:
+      - "8083:8083"
+    environment:
+      SERVER_PORT: "8083"
+      SPRING_DATASOURCE_URL: ${jdbc:postgresql://aws-0-us-west-2.pooler.supabase.com:5432/postgres?sslmode=require}
+      SPRING_DATASOURCE_USERNAME: ${postgres.kaqdkaltfxumhzujtgva}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:Z!b#b.a#N?8Y%vG}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+      SERVICE_LOGIN_URL: ${SERVICE_LOGIN_URL:-http://service-usuario:8081}
+
+  service-almuerzo:
+    build:
+      context: ./service-almuerzo
+      dockerfile: Dockerfile
+    container_name: service_almuerzo
+    restart: always
+    ports:
+      - "8084:8084"
+    environment:
+      SERVER_PORT: "8084"
+      SPRING_DATASOURCE_URL: ${jdbc:postgresql://aws-0-us-west-2.pooler.supabase.com:5432/postgres?sslmode=require}
+      SPRING_DATASOURCE_USERNAME: ${postgres.kaqdkaltfxumhzujtgva}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:Z!b#b.a#N?8Y%vG}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+      SERVICE_LOGIN_URL: ${SERVICE_LOGIN_URL:-http://service-usuario:8081}
+
+  service-trabajo:
+    build:
+      context: ./service-trabajo
+      dockerfile: Dockerfile
+    container_name: service_trabajo
+    restart: always
+    ports:
+      - "8082:8082"
+    environment:
+      SERVER_PORT: "8082"
+      SPRING_DATASOURCE_URL: ${jdbc:postgresql://aws-0-us-west-2.pooler.supabase.com:5432/postgres?sslmode=require}
+      SPRING_DATASOURCE_USERNAME: ${postgres.kaqdkaltfxumhzujtgva}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:Z!b#b.a#N?8Y%vG}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+      SERVICE_LOGIN_URL: ${SERVICE_LOGIN_URL:-http://service-usuario:8081}
