@@ -1,3 +1,4 @@
-.env
+docker/datos.env
 datos.env
+.env
 *.env
