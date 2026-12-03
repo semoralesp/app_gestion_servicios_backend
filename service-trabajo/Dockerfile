@@ -9,5 +9,5 @@ RUN ./mvnw clean package -DskipTests -B
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
-COPY --from=build /app/target/*.jar app.jar
+COPY --from=builder /app/target/*.jar app.jar
 ENTRYPOINT ["sh", "-c", "java -Xmx350m -Xms128m -Dserver.port=8085-jar app.jar"]
